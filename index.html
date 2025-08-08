@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الإلكترونيات المحمولة</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Products Data -->
+    <script src="products.js"></script>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-to-r from-blue-600 to-purple-600 shadow-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">
+                <i class="fas fa-mobile-alt me-2"></i>
+                متجر الإلكترونيات
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">من نحن</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">اتصل بنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="orders.html" target="_blank">
+                            <i class="fas fa-cog me-1"></i>إدارة الطلبات
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center ms-3">
+                    <!-- User Account Section -->
+                    <div id="user-section" class="d-none">
+                        <div class="dropdown">
+                            <button class="btn btn-outline-light dropdown-toggle me-2" type="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user me-1"></i>
+                                <span id="user-name">المستخدم</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" id="profile-btn">
+                                    <i class="fas fa-user-circle me-2"></i>الملف الشخصي
+                                </a></li>
+                                <li><a class="dropdown-item" href="#" id="my-orders-btn">
+                                    <i class="fas fa-shopping-bag me-2"></i>طلباتي
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" id="logout-btn">
+                                    <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Guest Section -->
+                    <div id="guest-section">
+                        <button type="button" class="btn btn-outline-light me-2" id="login-btn">
+                            <i class="fas fa-sign-in-alt me-1"></i>تسجيل الدخول
+                        </button>
+                        <button type="button" class="btn btn-light text-primary" id="register-btn">
+                            <i class="fas fa-user-plus me-1"></i>إنشاء حساب
+                        </button>
+                    </div>
+
+                    <button type="button" class="btn btn-outline-light ms-2" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge bg-danger ms-1" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-5">
+        <div class="container">
+            <div class="row align-items-center min-vh-75">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h1 class="display-4 fw-bold mb-4">أحدث الهواتف الذكية والإكسسوارات</h1>
+                    <p class="lead mb-4">اكتشف مجموعة واسعة من أجهزة iPhone و Samsung والإكسسوارات الحديثة بأفضل الأسعار</p>
+                    <a href="#products" class="btn btn-light btn-lg px-5 py-3 rounded-pill">
+                        تسوق الآن <i class="fas fa-arrow-down ms-2"></i>
+                    </a>
+                </div>
+                <div class="col-lg-6 text-center" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&h=400&fit=crop" 
+                         alt="Mobile Phones" class="img-fluid rounded-4 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="py-4 bg-white shadow-sm">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-primary text-white">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" class="form-control" id="search-input" placeholder="ابحث عن المنتجات...">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <select class="form-select" id="category-filter" aria-label="اختر الفئة">
+                        <option value="all">جميع الفئات</option>
+                        <option value="iphone">iPhone</option>
+                        <option value="samsung">Samsung</option>
+                        <option value="android">Android أخرى</option>
+                        <option value="accessories">الإكسسوارات</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-bold text-dark mb-3">منتجاتنا المميزة</h2>
+                <p class="lead text-muted">اختر من بين أفضل الهواتف الذكية والإكسسوارات</p>
+            </div>
+            
+            <div class="row g-4" id="products-container">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2 class="display-5 fw-bold text-dark mb-4">من نحن</h2>
+                    <p class="lead mb-4">
+                        نحن متجر متخصص في بيع أحدث الهواتف الذكية والإكسسوارات الإلكترونية. 
+                        نهدف إلى توفير أفضل المنتجات بأسعار منافسة وخدمة عملاء ممتازة.
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success fs-4 me-3"></i>
+                                <span>منتجات أصلية 100%</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-shipping-fast text-primary fs-4 me-3"></i>
+                                <span>شحن سريع ومجاني</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-shield-alt text-warning fs-4 me-3"></i>
+                                <span>ضمان شامل</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-headset text-info fs-4 me-3"></i>
+                                <span>دعم فني 24/7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&h=400&fit=crop" 
+                         alt="About Us" class="img-fluid rounded-4 shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-bold mb-3">اتصل بنا</h2>
+                <p class="lead">نحن هنا للمساعدة. تواصل معنا في أي وقت</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-4">
+                        <i class="fas fa-phone fs-1 mb-3"></i>
+                        <h5>اتصل بنا</h5>
+                        <p>+966 50 123 4567</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-4">
+                        <i class="fas fa-envelope fs-1 mb-3"></i>
+                        <h5>البريد الإلكتروني</h5>
+                        <p>info@electronics-store.com</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="p-4">
+                        <i class="fas fa-map-marker-alt fs-1 mb-3"></i>
+                        <h5>العنوان</h5>
+                        <p>الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-mobile-alt me-2"></i>متجر الإلكترونيات</h5>
+                    <p>أفضل متجر للهواتف الذكية والإكسسوارات</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fs-4"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fs-4"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fs-4"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-whatsapp fs-4"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="text-center">
+                <p>&copy; 2025 متجر الإلكترونيات. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+                    <h5 class="modal-title fw-bold" id="cartModalLabel">
+                        <i class="fas fa-shopping-cart me-2"></i>سلة التسوق
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="cart-header bg-light p-3 border-bottom">
+                        <div class="row align-items-center">
+                            <div class="col-8">
+                                <h6 class="mb-0 text-muted">المنتجات المحددة</h6>
+                            </div>
+                            <div class="col-4 text-end">
+                                <button class="btn btn-outline-danger btn-sm" id="clear-cart-btn" type="button">
+                                    <i class="fas fa-trash me-1"></i>مسح الكل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="cart-items" class="p-3" style="max-height: 400px; overflow-y: auto;">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+                    <div class="cart-footer bg-light border-top p-3">
+                        <div class="row align-items-center mb-3">
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-truck text-success me-2"></i>
+                                    <small class="text-muted">شحن مجاني للطلبات أكثر من 1000 جنيه</small>
+                                </div>
+                            </div>
+                            <div class="col-6 text-end">
+                                <div class="input-group input-group-sm">
+                                    <input type="text" class="form-control" placeholder="كود الخصم" id="coupon-input">
+                                    <button class="btn btn-outline-primary" type="button" id="apply-coupon-btn">تطبيق</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card bg-primary text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span>المجموع الفرعي:</span>
+                                    <span id="cart-subtotal">0 جنيه</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span>الشحن:</span>
+                                    <span id="shipping-cost">50 جنيه</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-2" id="discount-row" style="display: none;">
+                                    <span>الخصم:</span>
+                                    <span id="discount-amount">0 جنيه</span>
+                                </div>
+                                <hr class="border-light">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">الإجمالي:</h5>
+                                    <h5 class="mb-0" id="cart-total">0 جنيه</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2 mt-3">
+                            <button class="btn btn-success btn-lg fw-bold" id="checkout-btn" type="button">
+                                <i class="fas fa-credit-card me-2"></i>إتمام الشراء
+                            </button>
+                            <button class="btn btn-outline-primary" type="button" data-bs-dismiss="modal">
+                                <i class="fas fa-arrow-left me-2"></i>متابعة التسوق
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold" id="checkoutModalLabel">
+                        <i class="fas fa-shopping-bag me-2"></i>إتمام الطلب
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="checkout-form">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">الاسم الكامل *</label>
+                                <input type="text" class="form-control" name="customerName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">رقم الهاتف *</label>
+                                <input type="tel" class="form-control" name="phone" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" name="email">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">المحافظة *</label>
+                                <select class="form-select" name="governorate" required>
+                                    <option value="">اختر المحافظة</option>
+                                    <option value="cairo">القاهرة</option>
+                                    <option value="giza">الجيزة</option>
+                                    <option value="alexandria">الإسكندرية</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">العنوان بالتفصيل *</label>
+                                <textarea class="form-control" name="address" rows="3" required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">طريقة الدفع *</label>
+                                <select class="form-select" name="paymentMethod" required id="payment-method">
+                                    <option value="cod">الدفع عند الاستلام</option>
+                                    <option value="card">بطاقة ائتمان</option>
+                                    <option value="vodafone">فودافون كاش</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">ملاحظات إضافية</label>
+                                <input type="text" class="form-control" name="notes" placeholder="ملاحظات للتوصيل...">
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-light rounded">
+                            <h6 class="fw-bold mb-3">ملخص الطلب</h6>
+                            <div id="checkout-summary"></div>
+                        </div>
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-success btn-lg fw-bold">
+                                <i class="fas fa-check me-2"></i>تأكيد الطلب
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="loginModalLabel">
+                        <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="login-form">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">البريد الإلكتروني أو رقم الهاتف</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                                <input type="text" class="form-control" id="login-email" required placeholder="أدخل البريد الإلكتروني أو الهاتف">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">كلمة المرور</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input type="password" class="form-control" id="login-password" required placeholder="أدخل كلمة المرور">
+                                <button class="btn btn-outline-secondary" type="button" id="toggle-login-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="remember-me">
+                            <label class="form-check-label" for="remember-me">تذكرني</label>
+                        </div>
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>دخول
+                            </button>
+                        </div>
+                        <div class="text-center">
+                            <a href="#" class="text-decoration-none" id="forgot-password">نسيت كلمة المرور؟</a>
+                        </div>
+                        <hr>
+                        <div class="text-center">
+                            <p class="mb-2">ليس لديك حساب؟</p>
+                            <button type="button" class="btn btn-outline-primary" id="switch-to-register">
+                                <i class="fas fa-user-plus me-2"></i>إنشاء حساب جديد
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="registerModalLabel">
+                        <i class="fas fa-user-plus me-2"></i>إنشاء حساب جديد
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="register-form">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">الاسم الأول *</label>
+                                <input type="text" class="form-control" id="register-firstname" required placeholder="الاسم الأول">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">الاسم الأخير *</label>
+                                <input type="text" class="form-control" id="register-lastname" required placeholder="الاسم الأخير">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">البريد الإلكتروني *</label>
+                                <input type="email" class="form-control" id="register-email" required placeholder="example@email.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">رقم الهاتف *</label>
+                                <input type="tel" class="form-control" id="register-phone" required placeholder="01xxxxxxxxx">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">كلمة المرور *</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="register-password" required placeholder="كلمة مرور قوية">
+                                    <button class="btn btn-outline-secondary" type="button" id="toggle-register-password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <small class="form-text text-muted">يجب أن تحتوي على 8 أحرف على الأقل</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">تأكيد كلمة المرور *</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="register-confirm-password" required placeholder="تأكيد كلمة المرور">
+                                    <button class="btn btn-outline-secondary" type="button" id="toggle-confirm-password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">المحافظة</label>
+                                <select class="form-select" id="register-governorate">
+                                    <option value="">اختر المحافظة</option>
+                                    <option value="cairo">القاهرة</option>
+                                    <option value="giza">الجيزة</option>
+                                    <option value="alexandria">الإسكندرية</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="agree-terms" required>
+                                    <label class="form-check-label" for="agree-terms">
+                                        أوافق على <a href="#" class="text-decoration-none">الشروط والأحكام</a> و <a href="#" class="text-decoration-none">سياسة الخصوصية</a>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="newsletter-subscribe">
+                                    <label class="form-check-label" for="newsletter-subscribe">
+                                        أريد تلقي العروض والتخفيضات عبر البريد الإلكتروني
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-grid mt-4 mb-3">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>إنشاء الحساب
+                            </button>
+                        </div>
+                        <hr>
+                        <div class="text-center">
+                            <p class="mb-2">لديك حساب بالفعل؟</p>
+                            <button type="button" class="btn btn-outline-success" id="switch-to-login">
+                                <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title" id="profileModalLabel">
+                        <i class="fas fa-user-circle me-2"></i>الملف الشخصي
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="profile-form">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">الاسم الأول</label>
+                                <input type="text" class="form-control" id="profile-firstname">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">الاسم الأخير</label>
+                                <input type="text" class="form-control" id="profile-lastname">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" id="profile-email" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">رقم الهاتف</label>
+                                <input type="tel" class="form-control" id="profile-phone">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">المحافظة</label>
+                                <select class="form-select" id="profile-governorate">
+                                    <option value="">اختر المحافظة</option>
+                                    <option value="cairo">القاهرة</option>
+                                    <option value="giza">الجيزة</option>
+                                    <option value="alexandria">الإسكندرية</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-info btn-lg">
+                                <i class="fas fa-save me-2"></i>حفظ التغييرات
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
